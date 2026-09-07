@@ -16,6 +16,10 @@
 
 <body>
 
+    <button class="cart-fab" id="cartButton" type="button" aria-label="Open cart">
+        🛒 Cart <span id="cartCount">0</span>
+    </button>
+
     <a href="analytics.html" class="analytics-fab" title="Analytics Dashboard">
         📊 Analytics Dashboard
     </a>
@@ -123,6 +127,46 @@
 
         </div>
 
+    </div>
+
+    <aside class="cart-panel" id="cartPanel" aria-live="polite">
+        <div class="cart-panel-header">
+            <div>
+                <p class="cart-panel-label">Your Cart</p>
+                <h3>Shopping Cart</h3>
+            </div>
+            <button class="close-cart" id="closeCart" type="button" aria-label="Close cart">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <p>Your cart is empty.</p>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">$0.00</strong>
+            </div>
+            <div class="cart-summary-row">
+                <span>Items</span>
+                <strong id="cartItemCount">0</strong>
+            </div>
+            <button class="checkout-button" id="checkoutButton" type="button">Simulate Checkout</button>
+            <button class="continue-button" id="continueShoppingButton" type="button">Continue Shopping</button>
+        </div>
+    </aside>
+
+    <div class="recovery-banner hidden" id="recoveryBanner" role="alert">
+        <div>
+            <p class="recovery-title">Still thinking about it?</p>
+            <p class="recovery-copy">Your selected items are still waiting in your cart. Complete your purchase before you miss out.</p>
+        </div>
+        <div class="recovery-actions">
+            <button class="recovery-primary" id="returnToCartButton" type="button">Return to Cart</button>
+            <button class="recovery-secondary" id="dismissRecoveryButton" type="button">Dismiss</button>
+        </div>
     </div>
 
     <script src="js/app.js"></script>

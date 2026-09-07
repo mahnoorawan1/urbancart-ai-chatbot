@@ -1,0 +1,29 @@
+[
+  {
+    "order_id": "ORD1001",
+    "customer_name": "Ali Khan",
+    "email": "ali@example.com",
+    "return_eligible": true,
+    "deadline": "2026-10-15",
+    "status": "Eligible",
+    "items": ["Sony WH-CH720N"]
+  },
+  {
+    "order_id": "ORD1002",
+    "customer_name": "Sara Ahmed",
+    "email": "sara@example.com",
+    "return_eligible": false,
+    "deadline": "Expired",
+    "status": "Ineligible",
+    "items": ["Acer Nitro V15"]
+  },
+  {
+    "order_id": "ORD1003",
+    "customer_name": "Bilal",
+    "email": "bilal@example.com",
+    "return_eligible": true,
+    "deadline": "2026-10-21",
+    "status": "Eligible",
+    "items": ["Logitech MX Master 3S"]
+  }
+]

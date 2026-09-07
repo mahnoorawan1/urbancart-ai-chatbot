@@ -284,6 +284,15 @@ td{
     color:#D97706;
 }
 
+.pill.abandoned{
+    background:#FEE2E2;
+    color:#B91C1C;
+}
+
+.cart-recovery-card{
+    margin-bottom:24px;
+}
+
 .static-note{
     margin-top:14px;
     font-size:11px;

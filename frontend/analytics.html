@@ -120,6 +120,37 @@
 
         </div>
 
+        <div class="table-card cart-recovery-card">
+            <h3>Cart Recovery</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Cart Value</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="cartRecoveryTableBody">
+                    <tr>
+                        <td>Demo Shopper</td>
+                        <td>Sony WH-CH720N</td>
+                        <td>$129.00</td>
+                        <td><span class="pill resolved">Recovered</span></td>
+                    </tr>
+                    <tr>
+                        <td>Demo Shopper</td>
+                        <td>Logitech MX Master 3S</td>
+                        <td>$99.00</td>
+                        <td><span class="pill escalated">Abandoned</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="static-note">Note: cart recovery entries are stored in browser localStorage as a prototype and can be replaced by a real CRM/cart database later.</p>
+        </div>
+
         <!-- Recent Activity Table -->
         <div class="table-card">
             <h3>Recent Activity</h3>
@@ -171,6 +202,57 @@
         </div>
 
     </div>
+
+    <script>
+        const CART_LOG_KEY = "urbancart-demo-cart-log";
+
+        function getCartEvents() {
+            try {
+                return JSON.parse(localStorage.getItem(CART_LOG_KEY) || "[]");
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function renderCartRecoveryRows() {
+            const rows = getCartEvents();
+            const tableBody = document.getElementById("cartRecoveryTableBody");
+
+            if (!tableBody) return;
+
+            if (!rows.length) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td>Demo Shopper</td>
+                        <td>—</td>
+                        <td>$0.00</td>
+                        <td><span class="pill escalated">Abandoned</span></td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = rows.slice(0, 6).map(entry => {
+                const statusClass = entry.status === "Recovered" ? "resolved" : entry.status === "Abandoned" ? "abandoned" : "escalated";
+                const label = entry.status === "Recovered" ? "Recovered" : entry.status === "Abandoned" ? "Abandoned" : entry.status;
+                const value = Number(entry.cartValue || 0).toLocaleString("en-US", {
+                    style: "currency",
+                    currency: "USD"
+                });
+
+                return `
+                    <tr>
+                        <td>${entry.customer || "Demo Shopper"}</td>
+                        <td>${entry.product || "Cart"}</td>
+                        <td>${value}</td>
+                        <td><span class="pill ${statusClass}">${label}</span></td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        renderCartRecoveryRows();
+    </script>
 
 </body>
 

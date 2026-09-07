@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What shipping options do you offer?",
+    "answer": "UrbanCart offers standard delivery in 3-5 business days and express shipping for select items."
+  },
+  {
+    "question": "How do I return an item?",
+    "answer": "Most eligible items can be returned within 30 days if they are unused and in original packaging."
+  },
+  {
+    "question": "Which payment methods do you accept?",
+    "answer": "We accept Visa, Mastercard, PayPal, and major digital wallets for demo orders."
+  },
+  {
+    "question": "Do you provide support for product questions?",
+    "answer": "Yes, our AI shopping assistant can answer product questions, compare items, and guide purchases."
+  }
+]
