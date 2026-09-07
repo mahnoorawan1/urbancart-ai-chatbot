@@ -196,6 +196,24 @@ def chat():
 
         return run_recommendation(session_id, state)
 
+    if not state:
+        product_reply = answer_product_question(message)
+        if product_reply:
+            log_to_crm(
+                customer_name="Unknown",
+                email=None,
+                conversation_summary=message,
+                order_number="",
+                support_category="Product Q&A",
+                ai_resolution_status="Resolved",
+                escalation_status="No"
+            )
+            return jsonify({
+                "type": "product_question",
+                "reply": product_reply,
+                "data": {}
+            })
+
     # ==========================================
     # If we're mid-flow on order_id/email (order
     # tracking or return), treat this message as
@@ -407,23 +425,6 @@ def chat():
     # ==========================================
 
     else:
-
-        product_reply = answer_product_question(message)
-        if product_reply:
-            log_to_crm(
-                customer_name="Unknown",
-                email=entities.get("email"),
-                conversation_summary=message,
-                order_number="",
-                support_category="Product Q&A",
-                ai_resolution_status="Resolved",
-                escalation_status="No"
-            )
-            return jsonify({
-                "type": "product_question",
-                "reply": product_reply,
-                "data": {}
-            })
 
         CONVERSATIONS.pop(session_id, None)
 

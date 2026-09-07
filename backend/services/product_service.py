@@ -23,6 +23,12 @@ def answer_product_question(message):
         return None
 
     lowered = message.lower()
+    if not any(word in lowered for word in (
+        "price", "cost", "how much", "available", "availability", "stock",
+        "detail", "details", "spec", "specification", "what is", "tell me about"
+    )):
+        return None
+
     availability = "in stock" if product["stock"] > 0 else "currently out of stock"
 
     if any(word in lowered for word in ("price", "cost", "how much")):
