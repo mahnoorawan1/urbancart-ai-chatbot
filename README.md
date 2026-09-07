@@ -86,6 +86,20 @@ Open `frontend/index.html` directly in a browser (or serve it with any static se
 
 Accessible via the **"📊 Analytics Dashboard"** button on the chatbot page. This is a UI concept built to demonstrate what a support/analytics view would look like on top of the CRM data — figures shown are static sample data for demonstration purposes, not a live data connection.
 
+## 60–90 Second Demo Walkthrough
+
+1. Open the chatbot and type: `I want a laptop recommendation`.
+2. Answer the preference questions with `Laptop`, `1000`, and `skip`.
+3. Review the recommended products and click **Add to cart** on one product.
+4. Do not click **Simulate Checkout**. After the 30-second demo timeout, the recovery message appears: **Still thinking about it?**
+5. Click **Return to Cart** to demonstrate recovery, then open **Analytics Dashboard** to show the abandoned/recovered cart and captured shopper interaction.
+
+This walkthrough demonstrates the complete shopper journey: request a product, receive a recommendation, abandon the cart, and receive a recovery message.
+
+## What a Real Store Would Need
+
+A production version would connect the catalog to Shopify or another commerce platform for live inventory, prices, product variants, images, and availability; replace mock orders with authenticated live order and shipment data; persist carts, sessions, conversations, and recovery events in a database; connect recovery campaigns to email or SMS providers; and secure the APIs with production authentication, rate limits, monitoring, and privacy controls. The current project uses local JSON data and browser `localStorage` to keep the internship demo self-contained.
+
 ## 🚀 Future Scope & Production Readiness
 
 UrbanCart AI has been built with a modular architecture, making it easy to extend into a production-ready customer support solution.
