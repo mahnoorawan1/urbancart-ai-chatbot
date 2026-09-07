@@ -30,6 +30,7 @@ const continueShoppingButton = document.getElementById("continueShoppingButton")
 const recoveryBanner = document.getElementById("recoveryBanner");
 const returnToCartButton = document.getElementById("returnToCartButton");
 const dismissRecoveryButton = document.getElementById("dismissRecoveryButton");
+const catalogGrid = document.getElementById("catalogGrid");
 
 window.__urbancartAbandonmentTimer = null;
 
@@ -311,6 +312,33 @@ function addToCart(productId) {
     renderCart();
 }
 
+function renderCatalog() {
+    if (!catalogGrid) {
+        return;
+    }
+
+    catalogGrid.innerHTML = PRODUCT_CATALOG.map(product => `
+        <article class="catalog-card">
+            <div>
+                <p class="catalog-category">${product.category} · ${product.brand}</p>
+                <h4>${product.name}</h4>
+                <p class="catalog-description">${product.description}</p>
+            </div>
+            <div class="catalog-card-footer">
+                <strong>${formatCurrency(product.price)}</strong>
+                <button type="button" data-catalog-product="${product.id}">Add to cart</button>
+            </div>
+        </article>
+    `).join("");
+
+    catalogGrid.querySelectorAll("[data-catalog-product]").forEach(button => {
+        button.addEventListener("click", () => {
+            addToCart(Number(button.dataset.catalogProduct));
+            addMessage(`Added ${PRODUCT_CATALOG.find(product => product.id === Number(button.dataset.catalogProduct)).name} to your cart.`, "bot");
+        });
+    });
+}
+
 function parseProductSuggestions(replyText) {
     if (!replyText) {
         return [];
@@ -559,5 +587,6 @@ window.onload = () => {
         messageInput.focus();
     }
     renderCart();
+    renderCatalog();
     scheduleCartAbandonment();
 };
