@@ -164,7 +164,7 @@
                         <th>Escalated</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="activityTableBody">
                     <tr>
                         <td>Ali Khan</td>
                         <td>Order Tracking</td>
@@ -205,6 +205,7 @@
 
     <script>
         const CART_LOG_KEY = "urbancart-demo-cart-log";
+        const CHAT_LOG_KEY = "urbancart-demo-chat-log";
 
         function getCartEvents() {
             try {
@@ -212,6 +213,33 @@
             } catch (error) {
                 return [];
             }
+        }
+
+        function getChatEvents() {
+            try {
+                return JSON.parse(localStorage.getItem(CHAT_LOG_KEY) || "[]");
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function renderActivityRows() {
+            const rows = getChatEvents();
+            const tableBody = document.getElementById("activityTableBody");
+
+            if (!rows.length || !tableBody) return;
+
+            tableBody.innerHTML = rows.slice(0, 8).map(entry => {
+                const isEscalated = entry.status === "Escalated";
+                return `
+                    <tr>
+                        <td>${entry.customer || "Demo Shopper"}</td>
+                        <td>${entry.category || "FAQ"}</td>
+                        <td><span class="pill ${isEscalated ? "escalated" : "resolved"}">${entry.status || "Resolved"}</span></td>
+                        <td>${entry.escalated || "No"}</td>
+                    </tr>
+                `;
+            }).join("");
         }
 
         function renderCartRecoveryRows() {
@@ -252,6 +280,7 @@
         }
 
         renderCartRecoveryRows();
+        renderActivityRows();
     </script>
 
 </body>

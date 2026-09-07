@@ -15,6 +15,7 @@ const PRODUCT_CATALOG = [
 
 const CART_STORAGE_KEY = "urbancart-demo-cart";
 const CART_LOG_KEY = "urbancart-demo-cart-log";
+const CHAT_LOG_KEY = "urbancart-demo-chat-log";
 const ABANDONMENT_TIMEOUT = 30 * 1000;
 
 const cartPanel = document.getElementById("cartPanel");
@@ -68,6 +69,36 @@ function getCartEvents() {
 
 function persistCartEvents(events) {
     localStorage.setItem(CART_LOG_KEY, JSON.stringify(events.slice(0, 20)));
+}
+
+function recordChatEvent(message, response) {
+    try {
+        const events = JSON.parse(localStorage.getItem(CHAT_LOG_KEY) || "[]");
+        const category = response.type === "human_handoff"
+            ? "Human Handoff"
+            : response.type === "order_tracking"
+                ? "Order Tracking"
+                : response.type === "recommendation"
+                    ? "Recommendation"
+                    : response.type === "product_question"
+                        ? "Product Q&A"
+                        : response.type === "return"
+                            ? "Return Request"
+                            : "FAQ";
+
+        events.unshift({
+            customer: "Demo Shopper",
+            category,
+            status: response.type === "human_handoff" ? "Escalated" : "Resolved",
+            escalated: response.type === "human_handoff" ? "Yes" : "No",
+            message,
+            timestamp: new Date().toISOString()
+        });
+        localStorage.setItem(CHAT_LOG_KEY, JSON.stringify(events.slice(0, 20)));
+    }
+    catch (error) {
+        console.error("Unable to record demo chat event", error);
+    }
 }
 
 function getCartTotal(items = []) {
@@ -290,8 +321,8 @@ function parseProductSuggestions(replyText) {
     return PRODUCT_CATALOG.filter(product => lowerReply.includes(product.name.toLowerCase()));
 }
 
-function renderProductSuggestions(replyText) {
-    const suggestions = parseProductSuggestions(replyText);
+function renderProductSuggestions(replyText, products = []) {
+    const suggestions = products.length ? products.slice(0, 3) : parseProductSuggestions(replyText);
 
     if (!suggestions.length || !chatBody) {
         return;
@@ -310,7 +341,7 @@ function renderProductSuggestions(replyText) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.classList.add("product-suggestion-btn");
-        btn.innerHTML = `<span>${product.name}</span><small>${formatCurrency(product.price)}</small>`;
+        btn.innerHTML = `<span>${product.name}</span><small>${formatCurrency(product.price)} · ${product.description || "Available now"}</small>`;
         btn.addEventListener("click", () => {
             addToCart(product.id);
             const notice = `Demo cart updated with ${product.name}.`;
@@ -434,7 +465,8 @@ async function sendMessage(message) {
         const data = await response.json();
         removeTyping();
         addMessage(data.reply, "bot");
-        renderProductSuggestions(data.reply);
+        recordChatEvent(message, data);
+        renderProductSuggestions(data.reply, data.data && data.data.products ? data.data.products : []);
         appendQuickMenu();
     }
     catch (error) {

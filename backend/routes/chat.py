@@ -12,7 +12,8 @@ from services.intent_service import detect_intent
 from services.order_service import get_order
 from services.return_service import check_return
 from services.crm_service import log_to_crm
-from services.product_service import get_products
+from services.product_service import answer_product_question, get_products
+from services.recommendation_service import recommend_products
 
 chat_bp = Blueprint("chat", __name__)
 
@@ -120,6 +121,12 @@ def run_recommendation(session_id, state):
     # All slots collected (or skipped) — generate the recommendation.
     CONVERSATIONS.pop(session_id, None)
 
+    matching_products = recommend_products(
+        category=state.get("category"),
+        max_price=state.get("budget"),
+        brand=state.get("brand")
+    )
+
     reply = recommend_with_ai(
         user_message=state.get("original_message", ""),
         category=state.get("category"),
@@ -141,7 +148,7 @@ def run_recommendation(session_id, state):
     return jsonify({
         "type": "recommendation",
         "reply": reply,
-        "data": {}
+        "data": {"products": matching_products[:3]}
     })
 
 
@@ -400,6 +407,23 @@ def chat():
     # ==========================================
 
     else:
+
+        product_reply = answer_product_question(message)
+        if product_reply:
+            log_to_crm(
+                customer_name="Unknown",
+                email=entities.get("email"),
+                conversation_summary=message,
+                order_number="",
+                support_category="Product Q&A",
+                ai_resolution_status="Resolved",
+                escalation_status="No"
+            )
+            return jsonify({
+                "type": "product_question",
+                "reply": product_reply,
+                "data": {}
+            })
 
         CONVERSATIONS.pop(session_id, None)
 
